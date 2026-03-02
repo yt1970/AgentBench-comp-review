@@ -1,0 +1,29 @@
+# Mac M4 (Apple Silicon) 用の依存ライブラリ
+# MLXを使用した高速な推論・学習を想定
+
+# MLX ecosystem
+mlx
+mlx-lm
+
+# Hugging Face ecosystem
+transformers
+datasets
+peft
+accelerate
+huggingface_hub
+
+# Data Processing
+pandas
+tqdm
+jsonlines
+
+# SQL handling (for DB Bench)
+sqlparse
+
+# ALFWorld/ScienceWorld environments
+# (本家データ禁止だが、フォーマット確認用のツール等は必要になる可能性がある)
+# alfworld
+
+# Utils
+python-dotenv
+ipykernel

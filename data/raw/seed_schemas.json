@@ -1,0 +1,82 @@
+[
+    {
+        "domain": "勤怠管理システム (Attendance Management)",
+        "schema": "CREATE TABLE Employee (Employee_ID INT PRIMARY KEY, First_Name VARCHAR(50), Last_Name VARCHAR(50), Department VARCHAR(50), Hire_Date DATE); CREATE TABLE Attendance (Attendance_ID INT PRIMARY KEY, Employee_ID INT, Date DATE, Clock_In_Time TIME, Clock_Out_Time TIME, Status VARCHAR(20), FOREIGN KEY (Employee_ID) REFERENCES Employee(Employee_ID));"
+    },
+    {
+        "domain": "在庫発注管理 (Inventory & Order Management)",
+        "schema": "CREATE TABLE Supplier (Supplier_ID INT PRIMARY KEY, Name VARCHAR(100), Contact_Email VARCHAR(100), Rating DECIMAL(2,1)); CREATE TABLE Product (Product_ID INT PRIMARY KEY, Name VARCHAR(100), Category VARCHAR(50), Unit_Price DECIMAL(10,2), Stock_Quantity INT, Reorder_Level INT); CREATE TABLE Purchase_Order (PO_Number INT PRIMARY KEY, Supplier_ID INT, Order_Date DATE, Expected_Delivery DATE, Status VARCHAR(20), FOREIGN KEY (Supplier_ID) REFERENCES Supplier(Supplier_ID)); CREATE TABLE PO_Detail (PO_Number INT, Product_ID INT, Quantity INT, Unit_Price DECIMAL(10,2), PRIMARY KEY (PO_Number, Product_ID), FOREIGN KEY (PO_Number) REFERENCES Purchase_Order(PO_Number), FOREIGN KEY (Product_ID) REFERENCES Product(Product_ID));"
+    },
+    {
+        "domain": "ECサイトのユーザー行動ログ (E-commerce User Logs)",
+        "schema": "CREATE TABLE Users (User_ID INT PRIMARY KEY, Username VARCHAR(50), Email VARCHAR(100), Registration_Date DATE, Account_Type VARCHAR(20)); CREATE TABLE User_Activity (Log_ID INT PRIMARY KEY, User_ID INT, Activity_Type VARCHAR(50), Timestamp DATETIME, Device VARCHAR(50), IP_Address VARCHAR(50), FOREIGN KEY (User_ID) REFERENCES Users(User_ID)); CREATE TABLE Subscriptions (Subscription_ID INT PRIMARY KEY, User_ID INT, Plan_Name VARCHAR(50), Start_Date DATE, End_Date DATE, Status VARCHAR(20), FOREIGN KEY (User_ID) REFERENCES Users(User_ID));"
+    },
+    {
+        "domain": "病院予約・診療管理 (Hospital Management)",
+        "schema": "CREATE TABLE Patient (Patient_ID INT PRIMARY KEY, Name VARCHAR(100), Gender VARCHAR(10), Birth_Date DATE, Blood_Type VARCHAR(5)); CREATE TABLE Doctor (Doctor_ID INT PRIMARY KEY, Name VARCHAR(100), Specialty VARCHAR(50), Experience_Years INT); CREATE TABLE Appointment (Appoint_ID INT PRIMARY KEY, Patient_ID INT, Doctor_ID INT, Date DATE, Time TIME, Status VARCHAR(20), FOREIGN KEY (Patient_ID) REFERENCES Patient(Patient_ID), FOREIGN KEY (Doctor_ID) REFERENCES Doctor(Doctor_ID)); CREATE TABLE Medical_Record (Record_ID INT PRIMARY KEY, Patient_ID INT, Doctor_ID INT, Visit_Date DATE, Diagnosis TEXT, Prescription TEXT, FOREIGN KEY (Patient_ID) REFERENCES Patient(Patient_ID), FOREIGN KEY (Doctor_ID) REFERENCES Doctor(Doctor_ID));"
+    },
+    {
+        "domain": "デリバリー配送管理 (Delivery Service)",
+        "schema": "CREATE TABLE Courier (Courier_ID INT PRIMARY KEY, Name VARCHAR(100), Vehicle_Type VARCHAR(20), Current_Status VARCHAR(20)); CREATE TABLE Customers (Customer_ID INT PRIMARY KEY, Name VARCHAR(100), Address TEXT, Phone VARCHAR(20)); CREATE TABLE Orders (Order_ID INT PRIMARY KEY, Customer_ID INT, Order_Date DATETIME, Total_Amount DECIMAL(10,2), Payment_Status VARCHAR(20), FOREIGN KEY (Customer_ID) REFERENCES Customers(Customer_ID)); CREATE TABLE Delivery_Trip (Trip_ID INT PRIMARY KEY, Order_ID INT, Courier_ID INT, Pickup_Time DATETIME, Delivery_Time DATETIME, Status VARCHAR(20), FOREIGN KEY (Order_ID) REFERENCES Orders(Order_ID), FOREIGN KEY (Courier_ID) REFERENCES Courier(Courier_ID));"
+    },
+    {
+        "domain": "学校・成績管理システム (School/Grade Management)",
+        "schema": "CREATE TABLE Student (Student_ID INT PRIMARY KEY, Name VARCHAR(100), Grade_Level INT, Enrollment_Date DATE); CREATE TABLE Teacher (Teacher_ID INT PRIMARY KEY, Name VARCHAR(100), Subject VARCHAR(50)); CREATE TABLE Class (Class_ID INT PRIMARY KEY, Class_Name VARCHAR(50), Teacher_ID INT, Credits INT, FOREIGN KEY (Teacher_ID) REFERENCES Teacher(Teacher_ID)); CREATE TABLE Grade (Grade_ID INT PRIMARY KEY, Student_ID INT, Class_ID INT, Score INT, Semester VARCHAR(20), FOREIGN KEY (Student_ID) REFERENCES Student(Student_ID), FOREIGN KEY (Class_ID) REFERENCES Class(Class_ID));"
+    },
+    {
+        "domain": "図書館蔵書管理 (Library Management)",
+        "schema": "CREATE TABLE Author (Author_ID INT PRIMARY KEY, Name VARCHAR(100), Nationality VARCHAR(50)); CREATE TABLE Book (Book_ID INT PRIMARY KEY, Title VARCHAR(200), Author_ID INT, ISBN VARCHAR(20), Category VARCHAR(50), Total_Copies INT, FOREIGN KEY (Author_ID) REFERENCES Author(Author_ID)); CREATE TABLE Member (Member_ID INT PRIMARY KEY, Name VARCHAR(100), Join_Date DATE, Max_Borrow_Limit INT); CREATE TABLE Loan (Loan_ID INT PRIMARY KEY, Book_ID INT, Member_ID INT, Issue_Date DATE, Due_Date DATE, Return_Date DATE, FOREIGN KEY (Book_ID) REFERENCES Book(Book_ID), FOREIGN KEY (Member_ID) REFERENCES Member(Member_ID));"
+    },
+    {
+        "domain": "不動産物件管理 (Real Estate Management)",
+        "schema": "CREATE TABLE Property (Property_ID INT PRIMARY KEY, Address TEXT, Property_Type VARCHAR(50), Price DECIMAL(15,2), Size_SQM DECIMAL(10,2), Status VARCHAR(20)); CREATE TABLE Agent (Agent_ID INT PRIMARY KEY, Name VARCHAR(100), Commission_Rate DECIMAL(5,2)); CREATE TABLE Contract (Contract_ID INT PRIMARY KEY, Property_ID INT, Agent_ID INT, Customer_Name VARCHAR(100), Contract_Date DATE, Final_Price DECIMAL(15,2), FOREIGN KEY (Property_ID) REFERENCES Property(Property_ID), FOREIGN KEY (Agent_ID) REFERENCES Agent(Agent_ID));"
+    },
+    {
+        "domain": "顧客サポート案件管理 (Customer Support Tickets)",
+        "schema": "CREATE TABLE Support_Staff (Staff_ID INT PRIMARY KEY, Name VARCHAR(100), Expertise VARCHAR(50)); CREATE TABLE Ticket (Ticket_ID INT PRIMARY KEY, Customer_Name VARCHAR(100), Title VARCHAR(200), Description TEXT, Status VARCHAR(20), Priority VARCHAR(10), Created_At DATETIME, Assigned_To INT, FOREIGN KEY (Assigned_To) REFERENCES Support_Staff(Staff_ID)); CREATE TABLE Ticket_Update (Update_ID INT PRIMARY KEY, Ticket_ID INT, Update_Text TEXT, Updated_At DATETIME, Updated_By INT, FOREIGN KEY (Ticket_ID) REFERENCES Ticket(Ticket_ID), FOREIGN KEY (Updated_By) REFERENCES Support_Staff(Staff_ID));"
+    },
+    {
+        "domain": "イベント予約管理 (Event Management)",
+        "schema": "CREATE TABLE Event (Event_ID INT PRIMARY KEY, Name VARCHAR(200), Venue VARCHAR(100), Date DATE, Ticket_Price DECIMAL(10,2), Max_Capacity INT); CREATE TABLE Attendee (Attendee_ID INT PRIMARY KEY, Name VARCHAR(100), Email VARCHAR(100)); CREATE TABLE Booking (Booking_ID INT PRIMARY KEY, Event_ID INT, Attendee_ID INT, Booking_Date DATETIME, Quantity INT, Total_Price DECIMAL(10,2), FOREIGN KEY (Event_ID) REFERENCES Event(Event_ID), FOREIGN KEY (Attendee_ID) REFERENCES Attendee(Attendee_ID));"
+    },
+    {
+        "domain": "航空便・予約管理 (Airline Reservation)",
+        "schema": "CREATE TABLE Airplane (Plane_ID INT PRIMARY KEY, Model VARCHAR(50), Capacity INT); CREATE TABLE Flight (Flight_ID INT PRIMARY KEY, Plane_ID INT, Source VARCHAR(50), Destination VARCHAR(50), Departure_Time DATETIME, Price DECIMAL(10,2), FOREIGN KEY (Plane_ID) REFERENCES Airplane(Plane_ID)); CREATE TABLE Passenger (Pass_ID INT PRIMARY KEY, Name VARCHAR(100), Passport_No VARCHAR(20)); CREATE TABLE Booking (Book_ID INT PRIMARY KEY, Flight_ID INT, Pass_ID INT, Seat_No VARCHAR(10), Status VARCHAR(20), FOREIGN KEY (Flight_ID) REFERENCES Flight(Flight_ID), FOREIGN KEY (Pass_ID) REFERENCES Passenger(Pass_ID));"
+    },
+    {
+        "domain": "フィットネス・ジム管理 (Fitness Club)",
+        "schema": "CREATE TABLE Gym_Member (Member_ID INT PRIMARY KEY, Name VARCHAR(100), Join_Date DATE, Membership_Type VARCHAR(20)); CREATE TABLE Trainer (Trainer_ID INT PRIMARY KEY, Name VARCHAR(100), Specialty VARCHAR(50)); CREATE TABLE Session (Session_ID INT PRIMARY KEY, Member_ID INT, Trainer_ID INT, Session_Date DATE, Duration_Minutes INT, FOREIGN KEY (Member_ID) REFERENCES Gym_Member(Member_ID), FOREIGN KEY (Trainer_ID) REFERENCES Trainer(Trainer_ID)); CREATE TABLE Payment (Pay_ID INT PRIMARY KEY, Member_ID INT, Amount DECIMAL(10,2), Date DATE, FOREIGN KEY (Member_ID) REFERENCES Gym_Member(Member_ID));"
+    },
+    {
+        "domain": "銀行取引・口座管理 (Banking System)",
+        "schema": "CREATE TABLE Account (Account_No INT PRIMARY KEY, Owner_Name VARCHAR(100), Balance DECIMAL(15,2), Account_Type VARCHAR(20), Branch VARCHAR(50)); CREATE TABLE Transaction_History (Tx_ID INT PRIMARY KEY, Account_No INT, Type VARCHAR(20), Amount DECIMAL(15,2), Date DATETIME, Description TEXT, FOREIGN KEY (Account_No) REFERENCES Account(Account_No));"
+    },
+    {
+        "domain": "動画配信アプリ (Streaming Service)",
+        "schema": "CREATE TABLE Content (Content_ID INT PRIMARY KEY, Title VARCHAR(200), Type VARCHAR(20), Rating DECIMAL(3,1), Release_Year INT); CREATE TABLE Sub_User (User_ID INT PRIMARY KEY, Name VARCHAR(100), Email VARCHAR(100), Plan_Status VARCHAR(20)); CREATE TABLE View_History (History_ID INT PRIMARY KEY, User_ID INT, Content_ID INT, View_Date DATETIME, Duration_Minutes INT, FOREIGN KEY (User_ID) REFERENCES Sub_User(User_ID), FOREIGN KEY (Content_ID) REFERENCES Content(Content_ID));"
+    },
+    {
+        "domain": "レストラン予約管理 (Restaurant Booking)",
+        "schema": "CREATE TABLE Table_Info (Table_ID INT PRIMARY KEY, Capacity INT, Position VARCHAR(20)); CREATE TABLE Reservation (Res_ID INT PRIMARY KEY, Table_ID INT, Customer_Name VARCHAR(100), Date DATE, Time TIME, Guests INT, FOREIGN KEY (Table_ID) REFERENCES Table_Info(Table_ID)); CREATE TABLE Order_Header (Order_ID INT PRIMARY KEY, Res_ID INT, Total_Amount DECIMAL(10,2), Status VARCHAR(20), FOREIGN KEY (Res_ID) REFERENCES Reservation(Res_ID));"
+    },
+    {
+        "domain": "プロジェクト・タスク管理 (Project Tracking)",
+        "schema": "CREATE TABLE Project (Proj_ID INT PRIMARY KEY, Name VARCHAR(100), Start_Date DATE, Deadline DATE, Budget DECIMAL(15,2)); CREATE TABLE Member (Member_ID INT PRIMARY KEY, Name VARCHAR(100), Role VARCHAR(50)); CREATE TABLE Task (Task_ID INT PRIMARY KEY, Proj_ID INT, Assigned_To INT, Title VARCHAR(200), Status VARCHAR(20), Priority INT, FOREIGN KEY (Proj_ID) REFERENCES Project(Proj_ID), FOREIGN KEY (Assigned_To) REFERENCES Member(Member_ID));"
+    },
+    {
+        "domain": "レンタカー管理 (Car Rental)",
+        "schema": "CREATE TABLE Vehicle (Car_ID INT PRIMARY KEY, Model VARCHAR(50), Year INT, Daily_Rate DECIMAL(10,2), Status VARCHAR(20)); CREATE TABLE Client (Client_ID INT PRIMARY KEY, Name VARCHAR(100), License_ID VARCHAR(20)); CREATE TABLE Rental (Rental_ID INT PRIMARY KEY, Car_ID INT, Client_ID INT, Start_Date DATE, End_Date DATE, Total_Cost DECIMAL(10,2), FOREIGN KEY (Car_ID) REFERENCES Vehicle(Car_ID), FOREIGN KEY (Client_ID) REFERENCES Client(Client_ID));"
+    },
+    {
+        "domain": "SNS広告キャンペーン (Ad Campaign)",
+        "schema": "CREATE TABLE Campaign (Camp_ID INT PRIMARY KEY, Name VARCHAR(200), Platform VARCHAR(50), Budget DECIMAL(15,2), Start_Date DATE); CREATE TABLE Ad_Group (Group_ID INT PRIMARY KEY, Camp_ID INT, Target_Audience VARCHAR(100), FOREIGN KEY (Camp_ID) REFERENCES Campaign(Camp_ID)); CREATE TABLE Ad_Metrics (Metric_ID INT PRIMARY KEY, Group_ID INT, Date DATE, Clicks INT, Impressions INT, Cost DECIMAL(10,2), FOREIGN KEY (Group_ID) REFERENCES Ad_Group(Group_ID));"
+    },
+    {
+        "domain": "オンライン教育 (E-Learning)",
+        "schema": "CREATE TABLE Course (Course_ID INT PRIMARY KEY, Title VARCHAR(200), Instructor VARCHAR(100), Price DECIMAL(10,2)); CREATE TABLE Learner (Learner_ID INT PRIMARY KEY, Name VARCHAR(100), Register_Date DATE); CREATE TABLE Enrollment (Enroll_ID INT PRIMARY KEY, Course_ID INT, Learner_ID INT, Progress_Percent INT, Status VARCHAR(20), FOREIGN KEY (Course_ID) REFERENCES Course(Course_ID), FOREIGN KEY (Learner_ID) REFERENCES Learner(Learner_ID));"
+    },
+    {
+        "domain": "製造ライン品質管理 (Factory Quality Control)",
+        "schema": "CREATE TABLE Machine (Machine_ID INT PRIMARY KEY, Model VARCHAR(50), Location VARCHAR(50)); CREATE TABLE Batch (Batch_ID INT PRIMARY KEY, Machine_ID INT, Start_Time DATETIME, End_Time DATETIME, Total_Produced INT, FOREIGN KEY (Machine_ID) REFERENCES Machine(Machine_ID)); CREATE TABLE Quality_Check (Check_ID INT PRIMARY KEY, Batch_ID INT, Defect_Count INT, Status VARCHAR(20), FOREIGN KEY (Batch_ID) REFERENCES Batch(Batch_ID));"
+    }
+]

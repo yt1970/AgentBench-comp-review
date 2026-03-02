@@ -1,0 +1,23 @@
+# 実験管理用メタデータ
+experiment_id: exp_20260222_023430
+date: 2026-02-22 02:34:30
+
+# --- 実験の企画 ---
+concept_training: "高度な推論（SQL構築、ReAct論理ループ）に対応するため、Attention層だけでなくMLP層を含む広範なLinear層(layers=16)をLoRA学習のターゲットとする。"
+concept_data: "合計946件の大規模合成データ。SQLは10種類の多岐にわたる業務ドメイン（病院、不動産、図書館等）から各75件ずつ生成。ALFWorldは独自シミュレータによる成功パターン196件。未知の評価データによる検証プロセス付き。"
+expected_effect: "過学習を起こさない範囲で、AIがQwenチャットフォーマット（JSONL）と、SQL・ReActの記述ルール（Thought->Action->Observationループ）の文法を迅速に習得することを確認する。"
+
+# --- ハイパーパラメータ・設定 ---
+parameters:
+  base_model: "models/student"
+  dataset_source: "data/final_training_v1.jsonl"
+  iterations: 2000
+  learning_rate: 1e-05
+  lora_layers: 16
+  lora_rank: 16
+  lora_alpha: 32
+
+# --- 実験結果と振り返り（学習後に手動・自動で記入） ---
+actual_result: "評価エラー（またはスキップ）"
+loss_history: "（例: Start Loss 1.940 -> End Loss XXX）"
+next_improvements: "（例: スキーマの数をさらに増やす、イテレーションを増やす等）"

@@ -1,0 +1,36 @@
+# AgentBench-comp GitHub .gitignore
+
+# 巨大なモデル実体（Hugging Faceにあるので不要）
+models/
+merged_model/
+merged_model_bf16/
+v5_speed_fp8/
+experiments/**/merged_model/
+experiments/**/merged_model_bf16/
+experiments/**/v3_speed_fp8/
+
+# 学習中のアダプター重み（ safetensors 等）
+**/adapter/*.safetensors
+**/adapter/*.bin
+**/adapters/*.safetensors
+**/adapters/*.bin
+experiments/**/checkpoint-*/
+
+# ローカル環境・一時ファイル
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+/tmp/
+.gemini/
+
+# 大規模なデータセット（必要なら除外、今回はコード主体にするため）
+data/*.jsonl
+experiments/**/data/*.jsonl
+
+# ログファイル
+*.log
+experiments/**/logs/
+.env

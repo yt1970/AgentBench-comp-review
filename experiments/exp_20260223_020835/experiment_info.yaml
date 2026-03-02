@@ -1,0 +1,23 @@
+# 実験管理用メタデータ
+experiment_id: exp_20260223_020835
+date: 2026-02-23 02:08:35
+
+# --- 実験の企画 ---
+concept_training: "V2実験：高度な集計SQL(SUM/MAX/比較)の強化と、ReActの記憶容量拡大（Context 2048）によるALFWorldの完遂率向上を狙う。"
+concept_data: "V2データセット：弱点である集計クエリを強化したSQL 1,000件超、および長期探索に対応した行動計画データ。"
+expected_effect: "過学習を起こさない範囲で、AIがQwenチャットフォーマット（JSONL）と、SQL・ReActの記述ルール（Thought->Action->Observationループ）の文法を迅速に習得することを確認する。"
+
+# --- ハイパーパラメータ・設定 ---
+parameters:
+  base_model: "models/student"
+  dataset_source: "data/final_training_v2.jsonl"
+  iterations: 2000
+  learning_rate: 1e-05
+  lora_layers: 16
+  lora_rank: 16
+  lora_alpha: 32
+
+# --- 実験結果と振り返り（学習後に手動・自動で記入） ---
+actual_result: "最終テストスコア: 3/4 (正解率: 75.0%)"
+loss_history: "（例: Start Loss 1.940 -> End Loss XXX）"
+next_improvements: "（例: スキーマの数をさらに増やす、イテレーションを増やす等）"
